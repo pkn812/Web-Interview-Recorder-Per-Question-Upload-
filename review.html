@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Review Candidates</title>
+  <meta name="description" content="Review submitted interview responses, watch videos, read transcripts, and evaluate candidates.">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">IR</div>
+    <span class="topbar-title">Interview Recorder</span>
+    <span class="topbar-sep">›</span>
+    <span class="topbar-page">Candidate Review</span>
+  </div>
+  <div class="topbar-right">
+    <span class="topbar-count" id="topbar-count"></span>
+  </div>
+</div>
+
+<!-- ─── LOADING STATE ─── -->
+<div class="loading-state" id="loading-state">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Loading candidates…</div>
+</div>
+
+<!-- ─── EMPTY STATE ─── -->
+<div class="empty-state hidden" id="empty-state">
+  <div class="empty-icon">📭</div>
+  <h2>No Submissions Yet</h2>
+  <p>Interview responses will appear here once candidates complete their sessions.</p>
+</div>
+
+<!-- ─── MAIN REVIEW LAYOUT ─── -->
+<div class="review-layout hidden" id="review-layout">
+
+  <!-- LEFT PANEL: Candidate Info -->
+  <aside class="left-panel" id="left-panel">
+    <div class="status-pill" id="status-pill">To be reviewed</div>
+    <div class="submitted-at" id="submitted-at"></div>
+
+    <h2 class="candidate-name" id="candidate-name"></h2>
+    <div class="candidate-role" id="candidate-role">Interview Response</div>
+
+    <div class="info-rows">
+      <div class="info-row">
+        <span class="info-label">Folder</span>
+        <span class="info-value" id="info-folder"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Questions</span>
+        <span class="info-value" id="info-questions"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Status</span>
+        <span class="info-value" id="info-status"></span>
+      </div>
+    </div>
+
+    <div class="review-section">
+      <div class="review-label">Your review</div>
+      <div class="review-reactions" id="review-reactions">
+        <button class="reaction-btn" data-value="1" title="Poor">😟</button>
+        <button class="reaction-btn" data-value="2" title="Below Average">🙁</button>
+        <button class="reaction-btn" data-value="3" title="Average">😐</button>
+        <button class="reaction-btn" data-value="4" title="Good">😊</button>
+        <button class="reaction-btn" data-value="5" title="Excellent">😍</button>
+      </div>
+    </div>
+
+    <div class="notes-section">
+      <div class="notes-tabs">
+        <button class="notes-tab active" data-tab="notes">Notes</button>
+        <button class="notes-tab" data-tab="timeline">Timeline</button>
+      </div>
+
+      <div class="notes-panel" id="notes-panel">
+        <div class="notes-list" id="notes-list"></div>
+        <textarea class="note-input" id="note-input" placeholder="Add a note" rows="3"></textarea>
+        <div class="note-actions">
+          <button class="btn-link" id="btn-attach">📎 Attach file</button>
+          <div class="note-btns">
+            <button class="btn-ghost" onclick="clearNote()">Cancel</button>
+            <button class="btn-red" onclick="addNote()">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-panel hidden" id="timeline-panel">
+        <div class="timeline-list" id="timeline-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT PANEL: Questions & Responses -->
+  <main class="right-panel" id="right-panel">
+    <!-- Question cards are rendered by JS -->
+  </main>
+</div>
+
+<!-- ─── BOTTOM ACTION BAR ─── -->
+<div class="bottom-bar hidden" id="bottom-bar">
+  <button class="nav-btn" id="btn-prev" onclick="prevCandidate()">‹ Prev</button>
+  <div class="bottom-actions">
+    <button class="action-btn share" onclick="shareCandidate()">📤 Share</button>
+    <button class="action-btn shortlist" onclick="shortlistCandidate()">✓ Shortlist</button>
+    <button class="action-btn reject" onclick="rejectCandidate()">✕ Reject</button>
+  </div>
+  <button class="nav-btn" id="btn-next-candidate" onclick="nextCandidate()">Next ›</button>
+</div>
+
+<div id="toast"></div>
+
+<script src="review.js"></script>
+</body>
+</html>

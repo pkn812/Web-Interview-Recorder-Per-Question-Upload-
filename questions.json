@@ -1,0 +1,10 @@
+{
+  "defaultTimerSec": 180,
+  "questions": [
+    { "text": "Tell us about yourself and your background.", "timerSec": 180, "type": "video" },
+    { "text": "Describe a challenging technical problem you solved.", "timerSec": 180, "type": "video" },
+    { "text": "How do you handle disagreements within a team?", "timerSec": 180, "type": "video" },
+    { "text": "Upload your resume and any relevant project samples here.", "type": "file_upload" },
+    { "text": "Do you have any questions for us?", "timerSec": 180, "type": "video" }
+  ]
+}

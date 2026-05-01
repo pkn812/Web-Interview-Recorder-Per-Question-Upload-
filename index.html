@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interview Recorder</title>
+  <meta name="description" content="Web-based video interview recorder with per-question recording, upload progress, and speech-to-text transcription.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER BAR -->
+<div class="header-bar">
+  <div class="header-logo">IR</div>
+  <div class="header-title">Interview Recorder</div>
+  <div class="header-badge" id="header-badge"></div>
+</div>
+
+<div id="app">
+
+  <!-- ─── SCREEN: LOGIN ─── -->
+  <div id="screen-login">
+    <div class="card">
+      <div class="login-icon">🎥</div>
+      <div class="card-title">Welcome</div>
+      <div class="card-subtitle">Enter your access token and full name to begin the video interview.</div>
+
+      <label class="form-label" for="inp-token">Access Token</label>
+      <input type="password" class="form-input" id="inp-token" placeholder="Enter your token" autocomplete="off" />
+
+      <label class="form-label" for="inp-name">Full Name</label>
+      <input type="text" class="form-input" id="inp-name" placeholder="e.g. Somchai Jaidee" />
+
+      <div id="login-error" class="login-error"></div>
+
+      <button class="btn btn-primary btn-lg" id="btn-login" onclick="handleLogin()" style="width:100%;justify-content:center;">
+        Begin Interview →
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── SCREEN: INTERVIEW ─── -->
+  <div id="screen-interview">
+    <div class="steps-row" id="steps-row"></div>
+
+    <div class="interview-layout">
+      <!-- Left: Question Panel -->
+      <div class="question-panel">
+        <div class="question-step" id="q-badge">Question 1 of 5</div>
+        <div class="question-text" id="q-text">Loading question…</div>
+
+        <div class="question-timer-box" id="timer-box">
+          <div class="timer-icon">⏱</div>
+          <div>
+            <div class="timer-label">Time Remaining</div>
+            <div class="timer-value" id="timer-value">3:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Video Panel (for video questions) -->
+      <div class="video-panel" id="video-panel">
+        <div class="video-wrap">
+          <video id="preview" autoplay muted playsinline></video>
+          <div class="rec-indicator" id="rec-indicator">
+            <div class="rec-dot"></div> REC
+          </div>
+          <div class="size-badge" id="size-badge">0 MB</div>
+          <div class="live-caption" id="live-caption"></div>
+        </div>
+
+        <div class="status-bar idle" id="status-bar">
+          <span id="status-text">Ready — press Record to begin.</span>
+        </div>
+
+        <div class="upload-progress" id="upload-progress">
+          <div class="upload-progress-fill" id="upload-fill" style="width:0%"></div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-danger" id="btn-record" onclick="startRecording()">⏺ Record</button>
+          <button class="btn btn-primary hidden" id="btn-next" onclick="stopAndUpload()">Next →</button>
+          <button class="btn btn-secondary hidden" id="btn-retry" onclick="retryUpload()">↩ Retry</button>
+          <button class="btn btn-warn hidden" id="btn-rerecord" onclick="handleRerecord()">↺ Re-record</button>
+        </div>
+      </div>
+
+      <!-- Right: File Upload Panel (for file_upload questions) -->
+      <div class="file-panel hidden" id="file-panel">
+        <div class="file-dropzone" id="file-dropzone">
+          <div class="dropzone-icon">📎</div>
+          <div class="dropzone-title">Drag & drop files here</div>
+          <div class="dropzone-sub">or click to browse</div>
+          <input type="file" id="file-input" multiple class="file-input-hidden" />
+        </div>
+
+        <div class="file-list" id="file-list"></div>
+
+        <div class="status-bar idle" id="file-status-bar">
+          <span id="file-status-text">Select files to upload.</span>
+        </div>
+
+        <div class="upload-progress" id="file-upload-progress">
+          <div class="upload-progress-fill" id="file-upload-fill" style="width:0%"></div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" id="btn-upload-files" onclick="uploadFiles()" disabled>Upload Files</button>
+          <button class="btn btn-secondary" id="btn-file-skip" onclick="skipFileUpload()">Skip →</button>
+          <button class="btn btn-primary hidden" id="btn-file-next">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SCREEN: FINISH ─── -->
+  <div id="screen-finish" class="card">
+    <div class="finish-icon">✓</div>
+    <div class="finish-title">Interview Complete</div>
+    <div class="finish-sub" id="finish-sub">
+      All responses submitted successfully.<br>You may close this window.
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
